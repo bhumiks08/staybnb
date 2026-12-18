@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Staybnb Design Tokens — Pastel Blush, Sage & Warm Porcelain Theme
+   ========================================================================== */
+
+:root {
+  /* Signature Pastel Brand Identity */
+  --brand-pastel: #f3a69e;          /* Signature Pastel Coral-Blush */
+  --brand-pastel-light: #f8c6c0;    /* Soft highlight for pill sheen */
+  --brand-pastel-deep: #e3887f;     /* Hover / active pastel rose */
+  --brand-pastel-soft: #fdf0ee;     /* Blush tint wash */
+  --brand-pastel-border: #f5cbc6;
+
+  /* Complementary Pastels */
+  --sage-pastel: #b9ddd3;           /* Pastel Sage Mint */
+  --sage-pastel-soft: #eef8f5;
+  --sage-pastel-ink: #24574b;
+
+  --butter-pastel: #f8e4b2;         /* Pastel Buttercream */
+  --butter-pastel-soft: #fef9ec;
+  --butter-pastel-ink: #6d5318;
+
+  --lavender-pastel: #dcd8f5;       /* Pastel Lavender */
+  --lavender-pastel-soft: #f5f3fd;
+  --lavender-pastel-ink: #443c75;
+
+  /* Surfaces & Canvas */
+  --bg-page: #fcf9f7;               /* Warm Porcelain */
+  --bg-surface: #ffffff;
+  --bg-muted: #f6f0ec;
+  --bg-glass: rgba(252, 249, 247, 0.88);
+
+  /* Typography Ink */
+  --ink-primary: #261f24;           /* Deep Plum-Charcoal */
+  --ink-secondary: #62575f;         /* Muted Mauve-Slate */
+  --ink-muted: #8b7f87;
+
+  /* Borders & Dividers */
+  --border-subtle: #ece3de;
+  --border-strong: #ddd0c9;
+
+  /* Semantic Status (Pastel-harmonized) */
+  --error-bg: #fdeeee;
+  --error-ink: #a63a3a;
+  --error-border: #f3c1c1;
+  --success-bg: #edf7f2;
+  --success-ink: #235c45;
+  --success-border: #bce2d1;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radius Scale */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Shadows — Soft, airy pastel-tinted elevation */
+  --shadow-xs: 0 2px 8px rgba(38, 31, 36, 0.04);
+  --shadow-sm: 0 6px 20px rgba(38, 31, 36, 0.055);
+  --shadow-md: 0 12px 32px rgba(38, 31, 36, 0.08);
+  --shadow-lg: 0 22px 48px rgba(38, 31, 36, 0.12);
+  --shadow-brand: 0 8px 24px rgba(243, 166, 158, 0.36);
+
+  /* Layout & Transitions */
+  --container-max: 1260px;
+  --header-height: 78px;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-smooth);
+  --transition-base: 260ms var(--ease-smooth);
+}

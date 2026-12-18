@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favourites &amp; Preferences — Staybnb</title>
+  <meta name="description" content="Manage your saved Staybnb properties, LocalStorage preferences, and demonstration booking summaries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <section class="page-hero-compact">
+      <div class="container">
+        <div class="breadcrumb-bar" style="padding-top: 0;">
+          <a href="index.html" class="back-link">← Explore more stays</a>
+          <span class="pill-tag pill-tag--sage">Saved in Browser LocalStorage</span>
+        </div>
+        <h1 class="detail-title">Your Saved Favourites &amp; Preferences</h1>
+        <p class="section-subtitle">
+          Properties you heart, default search preferences, and demonstration booking summaries persist locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- Saved Favourites -->
+    <section class="page-section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Saved Properties (<span id="fav-total-count">0</span>)</h2>
+            <p class="section-subtitle">Click any heart icon to remove a stay from your shortlist.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="clear-all-favs-btn" hidden>
+            Clear all favourites
+          </button>
+        </div>
+
+        <div class="properties-grid" id="favourites-grid"></div>
+
+        <div class="empty-state" id="favourites-empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3>No favourites saved yet</h3>
+          <p>Tap the heart icon on any Staybnb listing to keep a curated shortlist right here.</p>
+          <a href="index.html" class="btn btn-primary">Discover Stays</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Preferences -->
+    <section class="page-section" id="preferences">
+      <div class="container">
+        <div class="detail-card">
+          <div class="section-header" style="margin-bottom: 16px;">
+            <div>
+              <h2 class="section-title" style="font-size: 1.3rem;">Travel Preferences</h2>
+              <p class="section-subtitle">Automatically applied across Staybnb via LocalStorage.</p>
+            </div>
+            <span class="pill-tag pill-tag--blush" id="prefs-status-pill">Auto-saved</span>
+          </div>
+
+          <form id="preferences-form" class="preferences-grid">
+            <div class="control-group">
+              <label for="pref-currency">Display currency</label>
+              <select id="pref-currency" class="styled-select">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="pref-guests">Default guest count</label>
+              <select id="pref-guests" class="styled-select">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="6">6 guests</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="pref-type">Preferred property type</label>
+              <select id="pref-type" class="styled-select">
+                <option value="All">All types</option>
+                <option value="Villa">Villa</option>
+                <option value="Cabin">Cabin</option>
+                <option value="Loft">Loft</option>
+                <option value="Cottage">Cottage</option>
+                <option value="Riad">Riad</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="pref-sort">Default sort order</label>
+              <select id="pref-sort" class="styled-select">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Rating: Highest First</option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Demo Bookings -->
+    <section class="page-section" id="demo-bookings" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Demo Booking Summaries</h2>
+            <p class="section-subtitle">Simulated booking confirmations created during your session (not real reservations).</p>
+          </div>
+        </div>
+
+        <div class="bookings-list" id="demo-bookings-list"></div>
+
+        <div class="empty-state" id="bookings-empty-state" hidden style="margin-top: 12px;">
+          <h3>No demonstration bookings yet</h3>
+          <p>Open any stay, choose your dates, and calculate a booking estimate to see a confirmation summary here.</p>
+          <a href="index.html#listings" class="btn btn-sage">Browse Listings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/favourites.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details — Staybnb</title>
+  <meta name="description" content="Explore property photos, amenities, location highlights, and calculate an estimated booking on Staybnb." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="breadcrumb-bar">
+        <a href="index.html" class="back-link">← Back to all stays</a>
+        <span class="pill-tag pill-tag--lavender">Demonstration Booking View</span>
+      </div>
+
+      <div id="property-detail-root"></div>
+    </div>
+  </main>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="booking-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="confirm-modal-close" aria-label="Close confirmation">×</button>
+      <div class="confirmation-badge">✓ Demo Reservation Confirmed</div>
+      <h2 id="confirm-modal-title" style="margin: 0 0 8px;">Your stay estimate is saved!</h2>
+      <p style="margin: 0 0 16px; color: var(--ink-secondary); font-size: 0.94rem;">
+        Thank you for trying the Staybnb booking flow. Here is your demonstration reservation summary:
+      </p>
+      <div id="confirm-modal-body"></div>
+      <div class="booking-demo-notice" style="margin-top: 16px; margin-bottom: 18px;">
+        <strong>Important Notice:</strong> This is a demonstration booking system for portfolio presentation only. No real reservation, payment, or live host confirmation has occurred.
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="favourites.html#demo-bookings" class="btn btn-primary">View Saved Demo Bookings</a>
+        <button type="button" class="btn btn-secondary" id="confirm-modal-done">Back to Property</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="gallery-lightbox-modal" role="dialog" aria-modal="true" aria-label="Property image lightbox">
+    <div class="modal-dialog lightbox-dialog">
+      <button type="button" class="modal-close-btn" id="lightbox-close" aria-label="Close image preview">×</button>
+      <img id="lightbox-image" class="lightbox-img" src="" alt="Property photo enlarged preview" />
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/property.js"></script>
+</body>
+</html>

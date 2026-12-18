@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staybnb — Curated Pastel Stays &amp; Boutique Accommodations</title>
+  <meta name="description" content="Discover curated villas, cabins, lofts, and coastal cottages on Staybnb — a modern accommodation discovery and demonstration booking platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <!-- Hero & Unified Search -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-header">
+            <span class="pill-tag pill-tag--sage hero-eyebrow">Curated Stays · Portfolio Demo Platform</span>
+            <h1 class="hero-title">Find calm, <span>sunlit stays</span> tailored to slow travel.</h1>
+            <p class="hero-subtitle">
+              Explore architect-designed villas, cosy mountain cabins, and serene urban lofts across iconic destinations.
+            </p>
+          </div>
+
+          <form class="search-bar-form" id="hero-search-form" novalidate>
+            <div class="search-pill-grid">
+              <div class="search-field">
+                <label for="search-destination">Destination</label>
+                <input
+                  type="text"
+                  id="search-destination"
+                  name="destination"
+                  placeholder="Where to? e.g. Santorini, Kyoto..."
+                  autocomplete="off"
+                />
+                <div class="suggestions-dropdown" id="destination-suggestions" role="listbox" aria-label="Destination suggestions"></div>
+              </div>
+
+              <div class="search-field">
+                <label for="search-checkin">Check-in</label>
+                <input type="date" id="search-checkin" name="checkIn" />
+              </div>
+
+              <div class="search-field">
+                <label for="search-checkout">Check-out</label>
+                <input type="date" id="search-checkout" name="checkOut" />
+              </div>
+
+              <div class="search-field search-field--guests">
+                <label>Guests</label>
+                <div class="guest-stepper">
+                  <button type="button" class="stepper-btn" id="guests-dec" aria-label="Decrease guests">−</button>
+                  <span class="stepper-value" id="guests-display">2 guests</span>
+                  <button type="button" class="stepper-btn" id="guests-inc" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary search-submit-btn">
+                Search stays
+              </button>
+            </div>
+
+            <div id="search-feedback" class="form-feedback form-feedback--error" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="page-section" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Destinations</h2>
+            <p class="section-subtitle">Select a destination to spotlight handpicked accommodations.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-destination-btn" hidden>
+            Show all destinations
+          </button>
+        </div>
+
+        <div class="destinations-grid" id="destinations-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filters & Property Listings -->
+    <section class="page-section" id="listings">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Popular Accommodations</h2>
+            <p class="section-subtitle">Filter by property type, nightly budget, guest capacity, or rating.</p>
+          </div>
+          <span class="pill-tag pill-tag--blush">Interactive Demo · LocalStorage Sync</span>
+        </div>
+
+        <div class="filters-panel" aria-label="Property filters">
+          <div class="type-chips-row" id="property-type-chips" role="tablist" aria-label="Property type filter"></div>
+
+          <div class="filters-controls-row">
+            <div class="control-group">
+              <label for="filter-max-price">
+                <span>Max nightly price</span>
+                <strong id="max-price-readout">$600 / night</strong>
+              </label>
+              <input
+                type="range"
+                id="filter-max-price"
+                class="range-slider"
+                min="90"
+                max="600"
+                step="10"
+                value="600"
+              />
+            </div>
+
+            <div class="control-group">
+              <label for="filter-min-guests">Guest capacity</label>
+              <select id="filter-min-guests" class="styled-select">
+                <option value="1">Any capacity (1+ guests)</option>
+                <option value="2">2+ guests</option>
+                <option value="4">4+ guests</option>
+                <option value="6">6+ guests</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="sort-properties">Sort by</label>
+              <select id="sort-properties" class="styled-select">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Rating: Highest First</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">
+              Reset filters
+            </button>
+          </div>
+        </div>
+
+        <div class="results-meta-bar">
+          <span class="results-count" id="results-count">Showing stays...</span>
+          <div class="active-filter-pills" id="active-filter-pills"></div>
+        </div>
+
+        <div class="properties-grid" id="properties-grid"></div>
+
+        <div class="empty-state" id="empty-results-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3>No stays match your search</h3>
+          <p>Try widening your nightly budget, lowering the guest count, or clearing your destination filter.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>
